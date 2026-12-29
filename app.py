@@ -2,6 +2,24 @@ import streamlit as st
 from 主程序 import qi_gua_full, get_now_gua
 from ai_jiegua import ai_jiegua
 
+import streamlit as st
+
+# ===== 访问口令 =====
+ACCESS_CODE = "20071223"   # 改成你自己想要的口令
+
+if st.session_state.get("verified") is not True:
+    st.title("🔒 访问验证")
+    st.caption("此空间为私人使用，请输入访问口令")
+    code = st.text_input("访问口令", type="password")
+    if st.button("进入"):
+        if code == ACCESS_CODE:
+            st.session_state.verified = True
+            st.rerun()
+        else:
+            st.error("口令不正确")
+    st.stop()
+# ===== 口令验证结束，下面是你原来的代码 =====
+
 # ========== 页面基础设置 ==========
 st.set_page_config(page_title="梅花易数 AI 解卦", page_icon="🔮", layout="centered")
 
