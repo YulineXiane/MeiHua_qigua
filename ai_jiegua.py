@@ -5,7 +5,7 @@ import streamlit as st
 # 1. 初始化客户端（指向火山方舟的地址）
 client = OpenAI(
     base_url="https://ark.cn-beijing.volces.com/api/v3",
-    api_key = st.secrets["openai"]["api_key"]
+    api_key = os.environ.get("MY_API_KEY")
 )
 
 
